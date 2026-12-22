@@ -15,8 +15,13 @@ import com.example.swedishwordmatch.ui.theme.SwedishWordMatchTheme
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.Button
 import androidx.compose.ui.unit.dp
-
+import androidx.compose.material3.Button
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
 
 
 class MainActivity : ComponentActivity() {
@@ -36,7 +41,13 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun Greeting( modifier: Modifier = Modifier) {
+fun Greeting(modifier: Modifier = Modifier) {
+    var selectedWord by remember {
+        mutableStateOf("")
+    }
+    var selectedEnglishWord by remember {
+        mutableStateOf("")
+    }
     val swedishWords = listOf(
         "Hund",
         "Katt",
@@ -51,32 +62,49 @@ fun Greeting( modifier: Modifier = Modifier) {
         "Water",
         "Book"
     )
-    Row(modifier = modifier.fillMaxWidth().padding(16.dp)){
-        Column (modifier = Modifier.weight(1f)){
-            Text("Swedish ")
-            //Text("Hund",modifier = Modifier.padding(12.dp))
-            //Text("Katt",modifier = Modifier.padding(12.dp))
-            //Text("Hus", modifier= Modifier.padding(12.dp))
-            swedishWords.forEach { word ->
-                Text(
-                    text = word,
-                    modifier = Modifier.padding(12.dp)
-                )
+    Column {
+        Row(
+            modifier = modifier
+                .fillMaxWidth()
+                .padding(16.dp)
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text("Swedish ")
+                //Text("Hund",modifier = Modifier.padding(12.dp))
+                //Text("Katt",modifier = Modifier.padding(12.dp))
+                //Text("Hus", modifier= Modifier.padding(12.dp))
+                swedishWords.forEach { word ->
+                    Button(
+                        onClick = {
+                            selectedWord = word
+                        },
+                        modifier = Modifier.padding(4.dp)
+                    )
+                    {
+                        Text(text = word)
+                    }
+                }
             }
-        }
-        Column (modifier = Modifier.weight(1f)){
-            Text("English")
+            Column(modifier = Modifier.weight(1f)) {
+                Text("English")
 
-            //Text("Dog",modifier = Modifier.padding(12.dp))
-            //Text("Cat",modifier = Modifier.padding(12.dp))
-            //Text("House",modifier = Modifier.padding(12.dp))
-            englishWords.forEach { word ->
-               Text(
-                   text = word,
-                   modifier = Modifier.padding((12.dp))
-               )
+                //Text("Dog",modifier = Modifier.padding(12.dp))
+                //Text("Cat",modifier = Modifier.padding(12.dp))
+                //Text("House",modifier = Modifier.padding(12.dp))
+                englishWords.forEach { word ->
+                    Button(
+                        onClick = {
+                            selectedEnglishWord = word
+                        },
+                        modifier = Modifier.padding(4.dp)
+                    ) {
+                        Text(text = word)
+                    }
+                }
             }
         }
+        Text("Selected Swedish Word: $selectedWord")
+        Text("Selected English Word : $selectedEnglishWord")
     }
 }
 
