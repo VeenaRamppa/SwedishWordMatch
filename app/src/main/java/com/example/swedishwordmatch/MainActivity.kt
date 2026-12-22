@@ -15,7 +15,6 @@ import com.example.swedishwordmatch.ui.theme.SwedishWordMatchTheme
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.size
 import androidx.compose.ui.unit.dp
 
 
@@ -28,7 +27,6 @@ class MainActivity : ComponentActivity() {
             SwedishWordMatchTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Greeting(
-                        name = "Swedish Learner",
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
@@ -38,19 +36,46 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
+fun Greeting( modifier: Modifier = Modifier) {
+    val swedishWords = listOf(
+        "Hund",
+        "Katt",
+        "Hus",
+        "Vatten",
+        "Bok"
+    )
+    val englishWords = listOf(
+        "Dog",
+        "Cat",
+        "House",
+        "Water",
+        "Book"
+    )
     Row(modifier = modifier.fillMaxWidth().padding(16.dp)){
         Column (modifier = Modifier.weight(1f)){
             Text("Swedish ")
-            Text("Hund",modifier = Modifier.padding(12.dp))
-            Text("Katt",modifier = Modifier.padding(12.dp))
-            Text("Hus", modifier= Modifier.padding(12.dp))
+            //Text("Hund",modifier = Modifier.padding(12.dp))
+            //Text("Katt",modifier = Modifier.padding(12.dp))
+            //Text("Hus", modifier= Modifier.padding(12.dp))
+            swedishWords.forEach { word ->
+                Text(
+                    text = word,
+                    modifier = Modifier.padding(12.dp)
+                )
+            }
         }
         Column (modifier = Modifier.weight(1f)){
             Text("English")
-            Text("Dog",modifier = Modifier.padding(12.dp))
-            Text("Cat",modifier = Modifier.padding(12.dp))
-            Text("House",modifier = Modifier.padding(12.dp))
+
+            //Text("Dog",modifier = Modifier.padding(12.dp))
+            //Text("Cat",modifier = Modifier.padding(12.dp))
+            //Text("House",modifier = Modifier.padding(12.dp))
+            englishWords.forEach { word ->
+               Text(
+                   text = word,
+                   modifier = Modifier.padding((12.dp))
+               )
+            }
         }
     }
 }
@@ -59,6 +84,6 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
 @Composable
 fun GreetingPreview() {
     SwedishWordMatchTheme {
-        Greeting("Android")
+        Greeting()
     }
 }
