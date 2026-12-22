@@ -22,6 +22,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.graphics.Color
 
 
 class MainActivity : ComponentActivity() {
@@ -114,9 +115,15 @@ fun Greeting(modifier: Modifier = Modifier) {
         Text("Selected English Word : $selectedEnglishWord")
         if (selectedWord.isNotEmpty() && selectedEnglishWord.isNotEmpty()) {
             if (translations[selectedWord] == selectedEnglishWord) {
-                Text("Correct match ")
+                Text(
+                    text = "Correct match",
+                    color = Color.Green
+                )
             } else {
-                Text("Incorrect match. Try again !")
+                Text(
+                    text = "Incorrect match. Try again !",
+                    color = Color.Red
+                )
             }
         }
     }
