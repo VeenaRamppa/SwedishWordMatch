@@ -62,6 +62,13 @@ fun Greeting(modifier: Modifier = Modifier) {
         "Water",
         "Book"
     )
+    val translations = mapOf(
+        "Hund" to "Dog",
+        "Katt" to "Cat",
+        "Hus" to "House",
+        "Vatten" to "Water",
+        "Bok" to "Book"
+    )
     Column {
         Row(
             modifier = modifier
@@ -105,6 +112,13 @@ fun Greeting(modifier: Modifier = Modifier) {
         }
         Text("Selected Swedish Word: $selectedWord")
         Text("Selected English Word : $selectedEnglishWord")
+        if (selectedWord.isNotEmpty() && selectedEnglishWord.isNotEmpty()) {
+            if (translations[selectedWord] == selectedEnglishWord) {
+                Text("Correct match ")
+            } else {
+                Text("Incorrect match. Try again !")
+            }
+        }
     }
 }
 
