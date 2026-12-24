@@ -24,7 +24,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.Color
 
-
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -49,6 +48,9 @@ fun Greeting(modifier: Modifier = Modifier) {
     var selectedEnglishWord by remember {
         mutableStateOf("")
     }
+    var matchedwords by remember {
+        mutableStateOf(setOf<String>())
+    }
     val swedishWords = listOf(
         "Hund",
         "Katt",
@@ -70,6 +72,16 @@ fun Greeting(modifier: Modifier = Modifier) {
         "Vatten" to "Water",
         "Bok" to "Book"
     )
+
+    fun checkMatch() {
+        if (
+            selectedWord.isNotEmpty() &&
+            selectedEnglishWord.isNotEmpty() &&
+            translations[selectedWord] == selectedEnglishWord
+        ) {
+            matchedwords = matchedwords + selectedWord
+        }
+    }
     Column {
         Row(
             modifier = modifier
@@ -81,7 +93,20 @@ fun Greeting(modifier: Modifier = Modifier) {
                 //Text("Hund",modifier = Modifier.padding(12.dp))
                 //Text("Katt",modifier = Modifier.padding(12.dp))
                 //Text("Hus", modifier= Modifier.padding(12.dp))
-                swedishWords.forEach { word ->
+                /*swedishWords.forEach { word ->
+                    Button(
+                        onClick = {
+                            selectedWord = word
+                        },
+                        modifier = Modifier.padding(4.dp)
+                    )
+                    {
+                        Text(text = word)
+                    }
+                } */
+                swedishWords.filter { word ->
+                    word !in matchedwords
+                }.forEach { word ->
                     Button(
                         onClick = {
                             selectedWord = word
@@ -99,10 +124,13 @@ fun Greeting(modifier: Modifier = Modifier) {
                 //Text("Dog",modifier = Modifier.padding(12.dp))
                 //Text("Cat",modifier = Modifier.padding(12.dp))
                 //Text("House",modifier = Modifier.padding(12.dp))
-                englishWords.forEach { word ->
+                englishWords.filter { word ->
+                    word !in matchedwords.mapNotNull { translations[it] }
+                }.forEach { word ->
                     Button(
                         onClick = {
                             selectedEnglishWord = word
+                            checkMatch()
                         },
                         modifier = Modifier.padding(4.dp)
                     ) {
@@ -113,6 +141,7 @@ fun Greeting(modifier: Modifier = Modifier) {
         }
         Text("Selected Swedish Word: $selectedWord")
         Text("Selected English Word : $selectedEnglishWord")
+
         if (selectedWord.isNotEmpty() && selectedEnglishWord.isNotEmpty()) {
             if (translations[selectedWord] == selectedEnglishWord) {
                 Text(
