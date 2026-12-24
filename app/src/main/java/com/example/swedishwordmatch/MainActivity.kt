@@ -82,9 +82,20 @@ fun Greeting(modifier: Modifier = Modifier) {
             matchedwords = matchedwords + selectedWord
         }
     }
-    Column {
+    Column(modifier = modifier) {
+        Text(
+            text = "Score: ${matchedwords.size} / ${swedishWords.size}"
+        )
+
+        if (matchedwords.size == swedishWords.size) {
+            Text(
+                text = "Congratulations! You matched all the words!",
+                color = Color.Green
+            )
+        }
+
         Row(
-            modifier = modifier
+            modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp)
         ) {
@@ -154,6 +165,16 @@ fun Greeting(modifier: Modifier = Modifier) {
                     color = Color.Red
                 )
             }
+        }
+
+        Button(
+            onClick = {
+                selectedWord = ""
+                selectedEnglishWord = ""
+                matchedwords = emptySet()
+            }
+        ) {
+            Text("Restart Game")
         }
     }
 }
