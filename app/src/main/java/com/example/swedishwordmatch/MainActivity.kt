@@ -65,6 +65,22 @@ fun Greeting(modifier: Modifier = Modifier) {
         "Water",
         "Book"
     )
+
+    /*
+    englishWords.shuffled() generates a random order
+    mutableStateOf() creates observable state that can change.
+
+    In Jetpack Compose, when a state value changes, Compose may re-execute parts of your
+    composable function. This is called recomposition.
+    For example, tapping Hund might unexpectedly change the English button order. Every recomposition
+    could rearrange the English words.
+    Now the shuffled list stays stable across normal recompositions.
+    remember keeps that state across normal recompositions, so the English words don't reshuffle
+    whenever you press a button.
+     */
+    var shuffledEnglishWords by remember {
+        mutableStateOf(englishWords.shuffled())
+    }
     val translations = mapOf(
         "Hund" to "Dog",
         "Katt" to "Cat",
@@ -121,6 +137,7 @@ fun Greeting(modifier: Modifier = Modifier) {
                     Button(
                         onClick = {
                             selectedWord = word
+                            selectedEnglishWord = ""
                         },
                         modifier = Modifier.padding(4.dp)
                     )
@@ -135,7 +152,7 @@ fun Greeting(modifier: Modifier = Modifier) {
                 //Text("Dog",modifier = Modifier.padding(12.dp))
                 //Text("Cat",modifier = Modifier.padding(12.dp))
                 //Text("House",modifier = Modifier.padding(12.dp))
-                englishWords.filter { word ->
+                shuffledEnglishWords.filter { word ->
                     word !in matchedwords.mapNotNull { translations[it] }
                 }.forEach { word ->
                     Button(
@@ -172,6 +189,7 @@ fun Greeting(modifier: Modifier = Modifier) {
                 selectedWord = ""
                 selectedEnglishWord = ""
                 matchedwords = emptySet()
+                shuffledEnglishWords = englishWords.shuffled()
             }
         ) {
             Text("Restart Game")
