@@ -23,6 +23,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -139,6 +141,13 @@ fun Greeting(modifier: Modifier = Modifier) {
                             selectedWord = word
                             selectedEnglishWord = ""
                         },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = if (selectedWord == word) {
+                                Color.Green
+                            } else {
+                                MaterialTheme.colorScheme.primary
+                            }
+                        ),
                         modifier = Modifier.padding(4.dp)
                     )
                     {
@@ -160,6 +169,13 @@ fun Greeting(modifier: Modifier = Modifier) {
                             selectedEnglishWord = word
                             checkMatch()
                         },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = if (selectedEnglishWord == word) {
+                                Color.Green
+                            } else {
+                                MaterialTheme.colorScheme.primary
+                            }
+                        ),
                         modifier = Modifier.padding(4.dp)
                     ) {
                         Text(text = word)
