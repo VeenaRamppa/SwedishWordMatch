@@ -53,6 +53,9 @@ fun Greeting(modifier: Modifier = Modifier) {
     var matchedwords by remember {
         mutableStateOf(setOf<String>())
     }
+    var matchResult by remember {
+        mutableStateOf("")
+    }
     val swedishWords = listOf(
         "Hund",
         "Katt",
@@ -91,13 +94,26 @@ fun Greeting(modifier: Modifier = Modifier) {
         "Bok" to "Book"
     )
 
-    fun checkMatch() {
+    /*fun checkMatch() {
         if (
             selectedWord.isNotEmpty() &&
             selectedEnglishWord.isNotEmpty() &&
             translations[selectedWord] == selectedEnglishWord
         ) {
             matchedwords = matchedwords + selectedWord
+        }
+    }*/
+
+    fun checkMatch(){
+        if(selectedWord.isNotEmpty() && selectedEnglishWord.isNotEmpty()){
+            if (translations[selectedWord] == selectedEnglishWord){
+                matchedwords = matchedwords + selectedWord
+                matchResult = "Correct"
+                selectedWord = ""
+                selectedEnglishWord = ""
+            } else {
+                matchResult = "Incorrect"
+            }
         }
     }
     Column(modifier = modifier) {
@@ -140,6 +156,7 @@ fun Greeting(modifier: Modifier = Modifier) {
                         onClick = {
                             selectedWord = word
                             selectedEnglishWord = ""
+                            matchResult = ""
                         },
                         colors = ButtonDefaults.buttonColors(
                             containerColor = if (selectedWord == word) {
@@ -186,7 +203,9 @@ fun Greeting(modifier: Modifier = Modifier) {
         Text("Selected Swedish Word: $selectedWord")
         Text("Selected English Word : $selectedEnglishWord")
 
+        /*
         if (selectedWord.isNotEmpty() && selectedEnglishWord.isNotEmpty()) {
+
             if (translations[selectedWord] == selectedEnglishWord) {
                 Text(
                     text = "Correct match",
@@ -198,6 +217,17 @@ fun Greeting(modifier: Modifier = Modifier) {
                     color = Color.Red
                 )
             }
+        } */
+        if(matchResult == "Correct"){
+            Text(
+                text = "Correct match",
+                color = Color.Green
+            )
+        } else if (matchResult == "Incorrect"){
+            Text(
+                text = "Incorrect match",
+                color = Color.Red
+            )
         }
 
         Button(
@@ -206,6 +236,7 @@ fun Greeting(modifier: Modifier = Modifier) {
                 selectedEnglishWord = ""
                 matchedwords = emptySet()
                 shuffledEnglishWords = englishWords.shuffled()
+                matchResult = ""
             }
         ) {
             Text("Restart Game")
