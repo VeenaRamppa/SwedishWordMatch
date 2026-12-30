@@ -45,6 +45,11 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+data class WordPair(
+    val swedish:String,
+    val english:String
+)
+
 @Composable
 fun Greeting(modifier: Modifier = Modifier) {
     var selectedWord by remember {
@@ -59,7 +64,7 @@ fun Greeting(modifier: Modifier = Modifier) {
     var matchResult by remember {
         mutableStateOf("")
     }
-    val swedishWords = listOf(
+    /*val swedishWords = listOf(
         "Hund",
         "Katt",
         "Hus",
@@ -72,8 +77,18 @@ fun Greeting(modifier: Modifier = Modifier) {
         "House",
         "Water",
         "Book"
+    )*/
+    val vocabulary = listOf(
+        WordPair("Hund","Dog"),
+        WordPair("Katt","Cat"),
+        WordPair("Hus","House"),
+        WordPair("Vatten","Water"),
+        WordPair("Bok","Book")
     )
 
+    val swedishWords = vocabulary.map { it.swedish }
+    val englishWords = vocabulary.map { it.english }
+    val translations = vocabulary.associate { it.swedish to it.english }
     /*
     englishWords.shuffled() generates a random order
     mutableStateOf() creates observable state that can change.
@@ -89,13 +104,13 @@ fun Greeting(modifier: Modifier = Modifier) {
     var shuffledEnglishWords by remember {
         mutableStateOf(englishWords.shuffled())
     }
-    val translations = mapOf(
+   /* val translations = mapOf(
         "Hund" to "Dog",
         "Katt" to "Cat",
         "Hus" to "House",
         "Vatten" to "Water",
         "Bok" to "Book"
-    )
+    )*/
 
     /*fun checkMatch() {
         if (
