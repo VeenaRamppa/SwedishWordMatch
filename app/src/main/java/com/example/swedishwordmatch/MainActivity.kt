@@ -27,6 +27,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.swedishwordmatch.ui.theme.SwedishWordMatchTheme
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 
 
 class MainActivity : ComponentActivity() {
@@ -88,7 +90,12 @@ fun Greeting(modifier: Modifier = Modifier) {
         WordPair("Skola", "School"),
         WordPair("Mat", "Food"),
         WordPair("Sol", "Sun"),
-        WordPair("Bord", "Table")
+        WordPair("Bord", "Table"),
+        WordPair("Ägg","Egg"),
+        WordPair("Kök","Kitchen"),
+        WordPair("Barn","Kid"),
+        WordPair("Väder","Weather"),
+        WordPair("Tack","Thank you")
     )
 
     val swedishWords = vocabulary.map { it.swedish }
@@ -141,6 +148,7 @@ fun Greeting(modifier: Modifier = Modifier) {
     }
     Column(modifier = modifier
         .fillMaxWidth()
+        .verticalScroll(rememberScrollState())
         .padding(horizontal = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
