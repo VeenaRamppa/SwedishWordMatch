@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.swedishwordmatch.ui.theme.SwedishWordMatchTheme
+import androidx.compose.material3.LinearProgressIndicator
 
 
 class MainActivity : ComponentActivity() {
@@ -133,6 +134,14 @@ fun Greeting(modifier: Modifier = Modifier) {
         )
         Text(
             text = "Score: ${matchedwords.size} / ${swedishWords.size}"
+        )
+
+        LinearProgressIndicator(
+            progress = {
+                matchedwords.size.toFloat() / swedishWords.size
+            },
+            modifier = Modifier.fillMaxWidth(),
+            color = Color.Green
         )
 
         if (matchedwords.size == swedishWords.size) {
