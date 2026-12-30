@@ -83,7 +83,12 @@ fun Greeting(modifier: Modifier = Modifier) {
         WordPair("Katt","Cat"),
         WordPair("Hus","House"),
         WordPair("Vatten","Water"),
-        WordPair("Bok","Book")
+        WordPair("Bok","Book"),
+        WordPair("Bil", "Car"),
+        WordPair("Skola", "School"),
+        WordPair("Mat", "Food"),
+        WordPair("Sol", "Sun"),
+        WordPair("Bord", "Table")
     )
 
     val swedishWords = vocabulary.map { it.swedish }
